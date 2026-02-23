@@ -19,9 +19,9 @@ public class EmailController {
     }
 
     @PostMapping("/send")
-    public ResponseEntity<String> sendEmail(@RequestBody EmailRequestDTO emailRequestDTO) {
+    public ResponseEntity<String> sendEmail(@RequestBody EmailRequestDTO emailRequest) {
         try {
-            emailService.sendEmail(emailRequestDTO.to(), emailRequestDTO.subject(), emailRequestDTO.body());
+            emailService.sendEmail(emailRequest.to(), emailRequest.subject(), emailRequest.body());
             return ResponseEntity.ok().body("Email sent successfully");
         } catch (Exception e) {
             return ResponseEntity.internalServerError().body("Email sent failed: " + e.getMessage());
