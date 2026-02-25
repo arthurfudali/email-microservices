@@ -22,5 +22,10 @@ public class Event {
     private String description;
 
     public Event(EventRequestDTO eventRequest) {
+        this.maxParticipants = eventRequest.maxParticipants();
+        this.registeredParticipants = eventRequest.registeredParticipants();
+        this.date = eventRequest.date();
+        this.title = eventRequest.title();
+        this.description = eventRequest.description();
     }
 }

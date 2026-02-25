@@ -65,6 +65,7 @@ public class EventService {
     private void executeSubscription(Event event, String email) {
         subscriptionRepository.save(new Subscription(event, email));
         event.setRegisteredParticipants(event.getRegisteredParticipants() + 1);
-        emailProducer.sendEmailMessage(new EmailRequestDTO(email, "Confirmação", "Sucesso!"));
+        eventRepository.save(event);
+        emailProducer.sendEmailMessage(new EmailRequestDTO(email, "Confirmação de inscrição", "Sua inscrição para o evento: " + event.getTitle() + " está confirmada!"));
     }
 }
